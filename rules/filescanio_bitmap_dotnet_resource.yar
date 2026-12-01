@@ -1,0 +1,52 @@
+// Vendored copy of a public rule, not original work of this repository.
+// Source: https://github.com/filescanio/fsYara-original/blob/2173f1b36e49ddf2ab70c3f74e9d61a9332d7475/executable/PE-ELF/generic/bitmap_dotnet_resource.yar
+// Pinned: https://raw.githubusercontent.com/filescanio/fsYara-original/2173f1b36e49ddf2ab70c3f74e9d61a9332d7475/executable/PE-ELF/generic/bitmap_dotnet_resource.yar
+// Author: filescanio
+// License: unspecified
+// Fetched: 2026-12-01
+// Techniques: entropy-range, match-offset-arithmetic, module-iterator, non-pe-module, pattern-in-window
+// Expect: warn
+
+import "dotnet"
+import "math"
+rule bitmap_dotnet_packer {
+    meta:
+        author = "ppt0"
+        description = "Hunt potential .NET packer - stego bitmap in .NET resource. Key is presented as hexadecimal string"
+        score = 50
+        tags = "bitmap,stego"
+    strings:
+        $net_subresource_magic_number = { 40 00 01 00 00 00 FF FF FF } // used as dotnet.resources does not handle sub resources
+        $system_drawing_bitmap_str = { 53 79 73 74 65 6D 2E 44 72 61 77 69 6E 67 2E 42 69 74 6D 61 70 }
+        $png_magic_number = { 89 50 4E 47 0D 0A 1A 0A }
+    condition:
+        all of them
+        and dotnet.is_dotnet
+        and dotnet.number_of_resources > 0
+        // key candidates as hexadecimal strings
+        and for 2 str in dotnet.user_strings: (str matches /^([0-9A-Fa-f]\x00){4,}$/)
+        and
+        (
+            for 1 r in dotnet.resources:
+                (
+                    #net_subresource_magic_number in (r.offset..r.offset+r.length) > 0 // it has .net subresources
+                    and for 1 i in (1..#net_subresource_magic_number):
+                    (
+                        @net_subresource_magic_number[i] > r.offset and @net_subresource_magic_number[i] < r.offset + r.length // use subresource that belongs to resource
+                        and $system_drawing_bitmap_str in (@net_subresource_magic_number[i]..@net_subresource_magic_number[i]+150) // bitmap type
+                        and $png_magic_number in (@net_subresource_magic_number[i]..@net_subresource_magic_number[i]+300) and // png
+                        (
+                            @net_subresource_magic_number[i+1] // check if multi subresources
+                            and @net_subresource_magic_number[i+1] - @net_subresource_magic_number[i] > 150 * 1024 // size limit
+                            and math.entropy(@net_subresource_magic_number[i], @net_subresource_magic_number[i+1]) >= 7 // entropy limit
+                        )
+                        or
+                        (
+                            #net_subresource_magic_number in (r.offset..r.offset+r.length) == 1 // resource with single subresource (use resource size)
+                            and r.offset + r.length - @net_subresource_magic_number[i] > 150 * 1024 // size limit
+                            and math.entropy(@net_subresource_magic_number[i], r.offset + r.length) >= 7 // entropy limit
+                        )
+                    )
+                )
+        )
+}
