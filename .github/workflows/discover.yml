@@ -7,7 +7,7 @@ on:
     inputs:
       max_queries:
         description: How many of the search queries to run
-        default: "20"
+        default: "31"
       max_candidates:
         description: How many hits to resolve, compile and score
         default: "40"
@@ -40,12 +40,14 @@ jobs:
           # Code search needs a user token; the Actions token may be refused.
           # Store a fine-grained PAT with public-repository read as DISCOVERY_TOKEN.
           GH_TOKEN: ${{ secrets.DISCOVERY_TOKEN || github.token }}
-          MAX_QUERIES: ${{ github.event.inputs.max_queries || '20' }}
+          MAX_QUERIES: ${{ github.event.inputs.max_queries }}
           MAX_CANDIDATES: ${{ github.event.inputs.max_candidates || '40' }}
         run: |
           set -euo pipefail
-          [[ "$MAX_QUERIES" =~ ^[0-9]+$ && "$MAX_CANDIDATES" =~ ^[0-9]+$ ]]
-          python3 scripts/discover.py --max-queries "$MAX_QUERIES" --max-candidates "$MAX_CANDIDATES"
+          [[ -z "$MAX_QUERIES" || "$MAX_QUERIES" =~ ^[0-9]+$ ]] && [[ "$MAX_CANDIDATES" =~ ^[0-9]+$ ]]
+          args=(--max-candidates "$MAX_CANDIDATES")
+          if [[ -n "$MAX_QUERIES" ]]; then args+=(--max-queries "$MAX_QUERIES"); fi
+          python3 scripts/discover.py "${args[@]}"
           cat report/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Open a pull request with the new rules

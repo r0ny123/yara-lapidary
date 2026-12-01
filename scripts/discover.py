@@ -12,7 +12,7 @@ enough, written to rules/<id>.yar. Every examined repo:path is listed in
 discovery/seen.txt so later runs skip it. Writes report/summary.md for the
 pull request. Needs GH_TOKEN or GITHUB_TOKEN (code search requires auth).
 """
-import argparse, os, sys, time, urllib.error, urllib.parse
+import argparse, os, re, sys, time, urllib.error, urllib.parse
 from datetime import date
 from common import (RULES, ROOT, NotOriginal, all_rules, api, compile_status, content_id, fenced, get,
                     resolve, rule_id, score, write_rule)
@@ -20,16 +20,43 @@ from common import (RULES, ROOT, NotOriginal, all_rules, api, compile_status, co
 SEEN = ROOT / "discovery" / "seen.txt"
 SELF = {r.lower() for r in (os.environ.get("GITHUB_REPOSITORY", ""), "r0ny123/yara-lapidary") if r}
 THRESHOLD = 4
+NOISE_PATH = re.compile(r"(?:maldoc|generic_anomalies)", re.I)
+VT_RULE = re.compile(r'(?:^\s*import\s+"vt"\b|\bvt\.[a-z_]+)', re.M)
 
 # Literal-token searches (the REST API takes no regexes). Each targets a
 # construct that only appears in rules that parse structure or relate matches.
 QUERIES = [
-    '"math.min" "for any"', '"math.max" "for any"', '"rva_to_offset(" "uint32("', '"not defined"',
-    '"for any of" "uint8(@"', '"for any of" "uint32(@"', '"math.entropy(" "@"', '"hash.md5(" "export_details"',
-    '"hash.sha256(" "resources["', '"data_directories[" "virtual_address" "filesize"',
-    '"rich_signature.clear_data" "for"', '"overlay.offset" "uint16"', '"@" "in (@"', '"with " "dotnet."',
-    '"macho.dylib_hash"', '"elf.dynsym" "for any"', '"dotnet.user_strings" "for any"', '"lnk." "for any"',
-    '"icontains" "version_info"', '"console.hex("',
+    '"math.min" "for any"',
+    '"math.max" "for any"',
+    '"rva_to_offset(" "uint32("',
+    '"not defined"',
+    '"for any of" "uint8(@"',
+    '"for any of" "uint32(@"',
+    '"uint8(@" NOT maldoc NOT "generic_anomalies"',
+    '"uint16(@" NOT maldoc NOT "generic_anomalies"',
+    '"uint32(@" "[i]" NOT maldoc NOT "generic_anomalies"',
+    '"math.entropy(" "[i]" "@" NOT "generic_anomalies" NOT maldoc',
+    '"hash.md5(" "export_details"',
+    '"hash.sha256(" "resources["',
+    '"data_directories[" "virtual_address" "filesize"',
+    '"rich_signature.clear_data" "for"',
+    '"overlay.offset" "uint16"',
+    '"in (@" "[i]" NOT "generic_anomalies" NOT maldoc',
+    '"[i] +" "@" NOT "generic_anomalies" NOT maldoc',
+    '"[i] -" "@" NOT "generic_anomalies" NOT maldoc',
+    '"with " "dotnet."',
+    '"macho.dylib_hash"',
+    '"elf.dynsym" "for any"',
+    '"dotnet.user_strings" "for any"',
+    '"lnk." "for any"',
+    '"icontains" "version_info"',
+    '"console.hex("',
+    '"uint8(" "^ uint8(" NOT maldoc NOT "generic_anomalies"',
+    '"uint32(" "^ uint32(" NOT maldoc NOT "generic_anomalies"',
+    '"uint32(uint32(0x3c) +" NOT maldoc NOT "generic_anomalies"',
+    '"uint8(" ">>" NOT maldoc NOT "generic_anomalies"',
+    '"uint8(" "& 0xff" NOT maldoc NOT "generic_anomalies"',
+    '"for any" "uint8(" "filesize -" NOT maldoc NOT "generic_anomalies"',
 ]
 
 
@@ -39,8 +66,10 @@ def search(q):
         try:
             return api(url).get("items", [])
         except urllib.error.HTTPError as e:
-            if e.code in (403, 429) and attempt == 1:   # secondary rate limit
-                time.sleep(min(int(e.headers.get("Retry-After") or 60), 120)); continue
+            if e.code in (403, 429) and attempt == 1:   # primary or secondary rate limit
+                reset = int(e.headers.get("X-RateLimit-Reset") or 0)
+                wait = int(e.headers.get("Retry-After") or (max(reset - int(time.time()) + 2, 10) if reset else 60))
+                time.sleep(min(max(wait, 1), 120)); continue
             print(f"search failed ({e.code}): code search needs a user token (DISCOVERY_TOKEN)", file=sys.stderr)
             return None
     return None
@@ -78,20 +107,29 @@ def discover(max_queries, max_candidates):
     known_paths = {m.get("Pinned", "") for m, _ in rules.values()}
 
     hits, ok = {}, 0
-    for q in QUERIES[:max_queries]:
+    batch = QUERIES[:max_queries]
+    for q_idx, q in enumerate(batch):
         items = search(q)
         ok += items is not None
-        for it in items or []:
-            repo = it["repository"]; key = f"{repo['full_name'].lower()}:{it['path']}"
-            if repo.get("fork") or repo.get("private") or repo["full_name"].lower() in SELF or key in seen:
+        q_hits = len(items or ())
+        for rank, it in enumerate(items or ()):
+            repo = it["repository"]; path = it["path"]
+            key = f"{repo['full_name'].lower()}:{path}"
+            if (repo.get("fork") or repo.get("private") or repo["full_name"].lower() in SELF
+                    or key in seen or NOISE_PATH.search(path)):
                 continue
-            hits.setdefault(key, [repo["owner"]["login"], repo["name"], it["path"], 0])[3] += 1
-        time.sleep(8)   # code search secondary limits bite well below the documented 30/min
+            entry = hits.setdefault(key, [repo["owner"]["login"], repo["name"], path, 0, q_hits, rank])
+            entry[3] += 1
+            entry[4] = min(entry[4], q_hits)
+            entry[5] = min(entry[5], rank)
+        if q_idx < len(batch) - 1:
+            time.sleep(8)   # code search secondary limits bite well below the documented 30/min
     if not ok:
         sys.exit("every search failed; nothing examined")
 
     added = []
-    for key, (owner, name, path, nq) in sorted(hits.items(), key=lambda kv: -kv[1][3])[:max_candidates]:
+    ranked = sorted(hits.items(), key=lambda kv: (-kv[1][3], kv[1][4], kv[1][5]))[:max_candidates]
+    for key, (owner, name, path, nq, _, _) in ranked:
         seen.add(key)
         try:
             meta = resolve(f"https://github.com/{owner}/{name}/blob/HEAD/{path}")
@@ -100,6 +138,8 @@ def discover(max_queries, max_candidates):
             text = get(meta["Pinned"])
         except (NotOriginal, ValueError, OSError) as e:
             print(f"skip {key}: {e}", file=sys.stderr); continue
+        if VT_RULE.search(text):
+            continue
         cid = content_id(text)
         total, per_rule, tags = score(text)
         if cid in known or total < THRESHOLD or per_rule < 1.0:

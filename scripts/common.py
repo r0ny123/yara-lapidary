@@ -32,7 +32,7 @@ def api(path):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
-        if tok and e.code in (401, 403):   # the Actions token is refused by some endpoints (gists)
+        if tok and e.code in (401, 403) and not path.startswith("/search/"):   # the Actions token is refused by some endpoints (gists)
             req.remove_header("Authorization")
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.load(r)
@@ -181,11 +181,13 @@ def compile_status(path):
 
 # Signals in the rule text that mark an advanced technique, with weights.
 SIGNALS = [
-    (r"@[A-Za-z_0-9]+(\[[^\]]+\])?\s*[-+<>=]", 3, "match-offset-arithmetic"),
+    (r"(?<![A-Za-z0-9_])@(?:[A-Za-z_0-9]+(?:\[[^\]]+\]|\s*[-+<>=])|\[[^\]]+\]|\s+[-+<>=])", 3, "match-offset-arithmetic"),
     (r"![A-Za-z_0-9]+(\[[^\]]+\])?\s*[-+<>=)]", 3, "match-length"),
+    (r"\bfor\s+(?:any|all|\d+)\s+of\b[^}]{0,400}?(?<![A-Za-z0-9_])(?:@(?![A-Za-z0-9_])|!(?![A-Za-z0-9_=]))", 2, "anonymous-match-vars"),
     (r"for\s+(any|all|\d+)\s+[a-z_]+\s+in\s*\([^)]*\)\s*:\s*\(\s*for\s", 3, "nested-loop"),
     (r"for\s+(any|all|\d+)\s+[a-z_]+\s+in\s+(pe|elf|macho|dotnet|lnk|dex)\.", 2, "module-iterator"),
-    (r"uint(8|16|32)(be)?\([^)]*\)\s*(\^|<<|>>|&|%|\\)", 2, "read-arithmetic"),
+    (r"uint(?:8|16|32)(?:be)?\([^()]*(?:\([^()]*\)[^()]*){0,3}\)\s*(?:\^|<<|>>|&|%|\*|\\|\+|-)", 2, "read-arithmetic"),
+    (r"uint(8|16|32)(be)?\([^)]*\)\s*\^\s*uint(8|16|32)", 2, "known-plaintext"),
     (r"uint(16|32)\(uint(16|32)\(", 2, "header-arithmetic"),
     (r"math\.(entropy|mean|mode|percentage|count)\(\s*(pe\.|@|uint)", 2, "entropy-range"),
     (r"hash\.(md5|sha1|sha256|crc32|checksum32)\(\s*(pe\.|@|uint|int32)", 2, "content-hash-range"),
