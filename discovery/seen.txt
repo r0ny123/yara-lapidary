@@ -1,4 +1,3 @@
--
 0x0be/pepper:rules/Packers/packer_compiler_signatures.yar
 0xthiebaut/signatures:YARA/mal_metasploit_windows_shellcode.yar
 100daysofyara/2022:glesnewich/APT_NK_UNC4034_TrojanizedPutty_BLINDINGCAN.yar
@@ -12,27 +11,9 @@
 2367765883/hephaestus-terminal-management:yararules/packers/packer_compiler_signatures.yar
 3vangel1st/100daysofyara:Rules/100_days_of_yara.yar
 4rthur-root/nyx:engine/rules/yara/susp_mal_pe.yar
-Breach/indicators/yara.yar
-CharmingCypress/rules.yar
-Connect
-Days
-DriftingCloud
-Exploitation
-Firewall
-Insidious
-Ivanti
-Rules/packers/packer_compiler_signatures.yar
-Secure/indicators/yara.yar
-Sophos
-YARA/2023-main/glesnewich/SUSP_Export_Offset.yar
-YARA/2023-main/shellcromancer/elf_golf.yar
-YARA/2024-main/qutluch/Day_024.yar
-Zero-Day
 aar072/vidar32-toolkit:vidar32.yar
 abathur/binlore:execers.yar
 ad4rsh2701/zense:data/yara-signatures/yara/apt_winnti_br.yar
-an
-and
 appsecrani/malert:src/rules/packers/packer_compiler_signatures.yar
 byte5digital/agentpatrol:rules/0005-credential-path-with-egress/rule.yar
 byte5digital/agentpatrol:rules/0509-env-or-public-key-near-egress/rule.yar
@@ -174,7 +155,6 @@ neo23x0/signature-base:yara/apt_winnti_br.yar
 neo23x0/signature-base:yara/gen_imphash_detection.yar
 northern-lights/yara-parser:tests/ruleset.yar
 nvisosecurity/nviso-cti:Epic_Manchego_IOC/bmp_steganography.yar
-of
 opentidehq/language-server:testdata/corpus/yara/not_expression__valid.yar
 opentidehq/opentide:crates/testdata/corpus/yara/not_expression__valid.yar
 oyesanyf/oshoosiclaw:bin/yara/rules/packers/packer_compiler_signatures.yar
@@ -297,7 +277,9 @@ uunreal/aiscanner:tests/yara/test.yar
 varnikabajpai4/ctrl_alt_elite_hack8:ember/Systems/Multiple/YaraRules_Multiple/pump_and_dump.yara
 varnikabajpai4/ctrl_alt_elite_hack8:main/Systems/Multiple/YaraRules_Multiple/pump_and_dump.yara
 volexity/threat-intel:2022/2022-06-15
+volexity/threat-intel:2022/2022-06-15 DriftingCloud - Zero-Day Sophos Firewall Exploitation and an Insidious Breach/indicators/yara.yar
 volexity/threat-intel:2024/2024-01-10
+volexity/threat-intel:2024/2024-01-10 Ivanti Connect Secure/indicators/yara.yar
 volexity/threat-intel:2024/2024-02-13
 vulnerabivoro/filtered-yara-rules:packer_compiler_signatures.yar
 vuquangtien/prj2:data/rules.yar

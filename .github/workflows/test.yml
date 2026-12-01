@@ -31,6 +31,9 @@ jobs:
 
       - uses: ./.github/actions/install-yara-x
 
+      - name: Unit tests
+        run: python3 -B -m unittest discover -s tests
+
       - name: Check with YARA-X
         id: check
         env:

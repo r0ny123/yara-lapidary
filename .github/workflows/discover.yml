@@ -10,7 +10,7 @@ on:
         default: "31"
       max_candidates:
         description: How many hits to resolve, compile and score
-        default: "40"
+        default: "75"
 
 permissions: {}
 
@@ -41,7 +41,7 @@ jobs:
           # Store a fine-grained PAT with public-repository read as DISCOVERY_TOKEN.
           GH_TOKEN: ${{ secrets.DISCOVERY_TOKEN || github.token }}
           MAX_QUERIES: ${{ github.event.inputs.max_queries }}
-          MAX_CANDIDATES: ${{ github.event.inputs.max_candidates || '40' }}
+          MAX_CANDIDATES: ${{ github.event.inputs.max_candidates || '75' }}
         run: |
           set -euo pipefail
           [[ -z "$MAX_QUERIES" || "$MAX_QUERIES" =~ ^[0-9]+$ ]] && [[ "$MAX_CANDIDATES" =~ ^[0-9]+$ ]]

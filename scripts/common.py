@@ -179,6 +179,13 @@ def compile_status(path):
 
 # ---- scoring ------------------------------------------------------------
 
+RULE_RX = re.compile(r"^\s*(?:private\s+|global\s+)?rule\s+(\w+)", re.M)
+
+
+def rule_names(text):
+    return RULE_RX.findall(text)
+
+
 # Signals in the rule text that mark an advanced technique, with weights.
 SIGNALS = [
     (r"(?<![A-Za-z0-9_])@(?:[A-Za-z_0-9]+(?:\[[^\]]+\]|\s*[-+<>=])|\[[^\]]+\]|\s+[-+<>=])", 3, "match-offset-arithmetic"),
@@ -209,5 +216,5 @@ def score(text):
         n = len(re.findall(rx, text, re.M))
         if n:
             total += w * min(n, 3); tags.append(tag)
-    rules = len(re.findall(r"^\s*(?:private\s+|global\s+)?rule\s+\w+", text, re.M))
+    rules = len(rule_names(text))
     return total, round(total / max(rules, 1), 1), sorted(tags)

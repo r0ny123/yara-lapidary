@@ -14,14 +14,14 @@ pull request. Needs GH_TOKEN or GITHUB_TOKEN (code search requires auth).
 """
 import argparse, os, re, sys, time, urllib.error, urllib.parse
 from datetime import date
-from common import (RULES, ROOT, NotOriginal, all_rules, api, compile_status, content_id, fenced, get,
-                    resolve, rule_id, score, write_rule)
+from common import (RE_BLOB, RULES, ROOT, NotOriginal, all_rules, api, compile_status, content_id, fenced,
+                    get, resolve, rule_id, rule_names, score, write_rule)
 
 SEEN = ROOT / "discovery" / "seen.txt"
 SELF = {r.lower() for r in (os.environ.get("GITHUB_REPOSITORY", ""), "r0ny123/yara-lapidary") if r}
 THRESHOLD = 4
 NOISE_PATH = re.compile(r"(?:maldoc|generic_anomalies)", re.I)
-VT_RULE = re.compile(r'(?:^\s*import\s+"vt"\b|\bvt\.[a-z_]+)', re.M)
+VT_RULE = re.compile(r'(?:^\s*import\s+"vt"|\bvt\.[a-z_]+)', re.M)
 
 # Literal-token searches (the REST API takes no regexes). Each targets a
 # construct that only appears in rules that parse structure or relate matches.
@@ -92,19 +92,35 @@ def store(meta, text, taken, notes=""):
     return rid, status
 
 
+def load_seen():
+    return {ln.strip() for ln in SEEN.read_text().splitlines() if ln.strip()} if SEEN.exists() else set()
+
+
+def save_seen(seen):
+    SEEN.parent.mkdir(exist_ok=True)
+    SEEN.write_text("\n".join(sorted(seen)) + "\n")
+
+
 def add(url, notes):
     meta = resolve(url)
     text = get(meta["Pinned"])
     text = fenced(text) if meta.get("Format") == "markdown-fenced" else text
     rid, status = store(meta, text, set(all_rules()), notes)
+    m = RE_BLOB.match(meta["Source"])
+    if m:
+        owner, repo, _, path = m.groups()
+        seen = load_seen()
+        seen.add(f"{owner}/{repo}:{urllib.parse.unquote(path)}".lower())
+        save_seen(seen)
     print(f"rules/{rid}.yar ({status})")
 
 
 def discover(max_queries, max_candidates):
-    seen = set(SEEN.read_text().split()) if SEEN.exists() else set()
+    seen = load_seen()
     rules = all_rules()
     known = {content_id(body) for _, body in rules.values()}
     known_paths = {m.get("Pinned", "") for m, _ in rules.values()}
+    known_names = {n for _, body in rules.values() for n in rule_names(body)}
 
     hits, ok = {}, 0
     batch = QUERIES[:max_queries]
@@ -144,16 +160,23 @@ def discover(max_queries, max_candidates):
         total, per_rule, tags = score(text)
         if cid in known or total < THRESHOLD or per_rule < 1.0:
             continue
+        names = rule_names(text)
+        if names and set(names) <= known_names:
+            continue
+        overlap = len(set(names) & known_names)
         known.add(cid)
+        known_names.update(names)
         rid, status = store(meta, text, set(rules) | {a[0] for a in added})
-        added.append((rid, status, total, per_rule, meta["Source"]))
+        added.append((rid, status, total, per_rule, meta["Source"], overlap, len(names)))
 
-    SEEN.parent.mkdir(exist_ok=True)
-    SEEN.write_text("\n".join(sorted(seen)) + "\n")
+    save_seen(seen)
     report = ROOT / "report"; report.mkdir(exist_ok=True)
     lines = [f"{len(added)} new rules from {len(hits)} unseen hits. Delete any you don't want before merging.\n",
              "| rule | status | score | per rule |", "|---|---|---|---|"]
-    lines += [f"| [{rid}]({src}) | {st} | {t} | {p} |" for rid, st, t, p, src in added]
+    lines += [f"| [{rid}]({src}) | {st} | {t} | {p} |" for rid, st, t, p, src, _, _ in added]
+    overlaps = [f"{rid} ({ov}/{tot} existing rules)" for rid, _, _, _, _, ov, tot in added if 0 < ov < tot]
+    if overlaps:
+        lines += ["", f"Partial rule-name overlap: {', '.join(overlaps)}."]
     (report / "summary.md").write_text("\n".join(lines) + "\n")
     print(f"{len(added)} new rules from {len(hits)} unseen hits")
 
@@ -161,7 +184,7 @@ def discover(max_queries, max_candidates):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-queries", type=int, default=len(QUERIES))
-    ap.add_argument("--max-candidates", type=int, default=40)
+    ap.add_argument("--max-candidates", type=int, default=75)
     ap.add_argument("--add", metavar="URL")
     ap.add_argument("--notes", default="")
     a = ap.parse_args()
