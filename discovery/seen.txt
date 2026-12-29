@@ -2,19 +2,34 @@
 0xthiebaut/signatures:YARA/mal_metasploit_windows_shellcode.yar
 100daysofyara/2022:glesnewich/APT_NK_UNC4034_TrojanizedPutty_BLINDINGCAN.yar
 100daysofyara/2023:bitsofbinary/MAL_AcidBox.yar
+100daysofyara/2023:glesnewich/Logger_Macho_EntryPoint.yar
 100daysofyara/2023:glesnewich/SUSP_Export_Offset.yar
 100daysofyara/2023:shellcromancer/elf_golf.yar
 100daysofyara/2023:wxs/xor.yara
 100daysofyara/2024:fr0gger/Day7_Richash.yar
+100daysofyara/2024:keaton/generic_pdf.yara
 100daysofyara/2024:qutluch/Day_024.yar
+100daysofyara/2024:stvemillertime/rule_to_create_rules.yar
+100daysofyara/2025:glesnewich/APT_NK_CitrineSleet_Macho_Features_yara_x.yar
+100daysofyara/2025:glesnewich/MAL_AMOS_yara_x.yar
+100daysofyara/2026:M4nbat/day5_ttp_masquerading_svchost.yara
 100daysofyara/2026:RustyNoob619/Day4.yara
 2367765883/hephaestus-terminal-management:yararules/packers/packer_compiler_signatures.yar
 3vangel1st/100daysofyara:Rules/100_days_of_yara.yar
 4rthur-root/nyx:engine/rules/yara/susp_mal_pe.yar
+7a6570/hsb-fork:rules/rop_chain_context.yar
+aakashraj04/image-guard---image-malware-creation-and-detection:Source Code/malicious_image_detection.yar
 aar072/vidar32-toolkit:vidar32.yar
 abathur/binlore:execers.yar
+ace-collective/ace3:etc/xlmdeobfuscator.yar
 ad4rsh2701/zense:data/yara-signatures/yara/apt_winnti_br.yar
+akhundbaba/khandaq:crates/khandaq-av/rules/khandaq-pe.yar
+aki0804/fake-mhlw-android-rat:yara/DETECTION.yar
 appsecrani/malert:src/rules/packers/packer_compiler_signatures.yar
+avishkarj/yararules:clip64_Strings.yar
+br-data/2019-winnti-analyse:yara/rule_ffd8.yara
+bxzong789-dot/detection-rules:yara/mops_stealer.yar
+bxzong789-dot/malware-analysis-notes:samples/mops-stealer-2026/rules/mops_stealer.yar
 byte5digital/agentpatrol:rules/0005-credential-path-with-egress/rule.yar
 byte5digital/agentpatrol:rules/0509-env-or-public-key-near-egress/rule.yar
 byte5digital/agentpatrol:rules/0522-run-first-instruction/rule.yar
@@ -34,13 +49,17 @@ byte5digital/agentsweep:rules/0593-remote-instructions/rule.yar
 capesandbox/community:data/yara/memory/Exploit_HT_Flash_Vars.yar
 capesandbox/community:data/yara/memory/Exploit_HT_VRename.yar
 capesandbox/community:data/yara/memory/astrum.yar
+capesandbox/community:data/yara/memory/cve_2014_0515.yar
 capesandbox/community:data/yara/memory/cve_2014_0569.yar
 capesandbox/community:data/yara/memory/cve_2015_5122.yar
 capesandbox/community:data/yara/memory/flash_exploits.yar
 cawalch/go-yara:examples/pcap/tls-triage.yar
 cawalch/go-yara:examples/pcap/tls.yar
 cgfixit/yara-gate:rules/local/agent_prompt_injection_phrases.yar
+cgfixit/yara-gate:rules/local/dev_github_workflow.yar
+cgfixit/yara-gate:rules/local/doc_onenote_embedded.yar
 cgfixit/yara-gate:rules/local/doc_svg_event_handler.yar
+cgfixit/yara-gate:rules/local/script_download_execute.yar
 chainguard-dev/malcontent:rules/anti-static/obfuscation/js.yara
 chainguard-dev/malcontent:rules/sus/exclamation.yara
 christian-byrne/custom-nodes-security-scan:src/scan/yara/yara-rules/unprotect/compiler.yar
@@ -49,6 +68,7 @@ cleverparrot95/p-edr-arch:YARA_rules/packers/packer_compiler_signatures.yar
 ctxis/cape:data/yara/memory/Exploit_HT_Flash_Vars.yar
 ctxis/cape:data/yara/memory/Exploit_HT_VRename.yar
 ctxis/cape:data/yara/memory/astrum.yar
+ctxis/cape:data/yara/memory/cve_2014_0515.yar
 ctxis/cape:data/yara/memory/cve_2014_0569.yar
 ctxis/cape:data/yara/memory/cve_2015_5122.yar
 ctxis/cape:data/yara/memory/flash_exploits.yar
@@ -56,14 +76,22 @@ cyb3rmx/qu1cksc0pe:Systems/Linux/YaraRules_Linux/volexity_2024-01-10_Ivanti_Conn
 cyb3rmx/qu1cksc0pe:Systems/Multiple/Packer_Rules/packer_compiler_signatures.yara
 cyb3rmx/qu1cksc0pe:Systems/Multiple/YaraRules_Multiple/pump_and_dump.yara
 cyb3rmx/qu1cksc0pe:Systems/OSX/YaraRules_OSX/volexity_2024-02-13_CharmingCypress.yar
+cyb3rmx/qu1cksc0pe:Systems/Windows/YaraRules_Windows/Embedded_PE.yara
 cyb3rmx/qu1cksc0pe:Systems/Windows/YaraRules_Windows/volexity_2024-02-13_CharmingCypress.yar
 cyber-easy/easyantivirus:Yara
 danko3264/mediahunter:MediaHunter/rules.yar
 danylodmytruk/usecure:Release/rules/packers/packer_compiler_signatures.yar
+decalage2/oledump-contrib:contains_pe_file.yara
+dellrall/bootle:rules/bootkits.yar
 detraced-security/detection-rules:groups/betray/yara/MAL_BETRAY_DROPPER_AUG25.yar
+dfirnotes/rules:scratch.yara
+didierstevens/didierstevenssuite:contains_pe_file.yara
 dmknght/rkcheck:rules/commons.yar
 eitapreulajhol/deeplook:apps/api/rules/volexity/2024/2024-01-10
+eitapreulajhol/deeplook:apps/api/rules/volexity/2024/2024-01-10 Ivanti Connect Secure/indicators/yara.yar
 eitapreulajhol/deeplook:apps/api/rules/volexity/2024/2024-02-13
+elceef/yara-rulz:rules/EICAR_Encrypted_ZIP.yara
+elceef/yara-rulz:rules/Zombie_ZIP.yara
 eset/malware-ioc:turla/turla-outlook.yar
 evild3ad/yara:evild3ad/Windows_Suspicious_Authenticode.yar
 f6-dfir/ransomware:LokiLocker/LokiLocker.yar
@@ -78,8 +106,10 @@ fox-it/dissect.cobaltstrike:scripts/obfuscated-beacon.yar
 fr0gger/unprotect:module/yara-rules/compiler.yar
 fr0gger/unprotect:windows_unprotect/module/yara-rules/compiler.yar
 fr0gger/yara-unprotect:compiler.yar
+franciscofdez05/webstools:categories/archivos/reglas_yara.yar
 g-les/100daysofyara:100_days_of_yara.yar
 gaganpaul/sentinent_anti_virus:rules/packer_compiler_signatures.yar
+gam4er/nemesiis-cve-2026-142748:yara/nemesiis_clr.yar
 gastonperego/my_yara_project:rules/yara/packer_compiler_signatures.yar
 githubuserka/yara-rules-memory-binary-generator-for-linux:rules.yar
 gokbakare/rulesetrat:Acropolis_1_0/Builder.yara
@@ -97,6 +127,7 @@ gokbakare/rulesetrat:Z_dem0n12/Builder.yara
 gokbakare/rulesetrat:Z_dem0n126/Builder.yara
 gokbakare/rulesetrat:santi_RAT/Builder.yara
 guelfoweb/peframe:peframe/signatures/yara_plugins/pe/packer_compiler_signatures.yar
+highflame-ai/ramparts:rules/pre/ai_credentials.yar
 highflame-ai/ramparts:rules/pre/malware.yar
 horsicq/detect-it-easy:yara_rules/DiE_EnhancedHeuristics_by_DosX.yar
 horsicq/detect-it-easy:yara_rules/packer_compiler_signatures.yar
@@ -104,6 +135,7 @@ horsicq/xyara:yara_rules/DiE_EnhancedHeuristics_by_DosX.yar
 horsicq/xyara:yara_rules/packer_compiler_signatures.yar
 hydradragonantivirus/hydradragonantivirus:hydradragon/yara-x/hidden_slow_rules.yar
 hydradragonantivirus/hydradragonantivirus:hydradragon/yara-x/removed_slow_rules.yar
+insystemsco/ircollect:yara-rules/contains_pe_file.yara
 ironwort/signatures:Yara-Unprotect/compiler.yar
 jaytiwari05/sentinelx:rules/yara-rules-repo/packers/packer_compiler_signatures.yar
 jie-xiao/yara:apt_winnti_br.yar
@@ -115,6 +147,7 @@ kamisara/ai-malware-sandbox:rules/yarahub.backup/AtlasB_Batch_Crypter.yar
 kamisara/ai-malware-sandbox:rules/yarahub.backup/OLE_LNK_InternetExplorer_IDLIST_Suspicious.yar
 kamisara/ai-malware-sandbox:rules/yarahub/AtlasB_Batch_Crypter.yar
 kamisara/ai-malware-sandbox:rules/yarahub/OLE_LNK_InternetExplorer_IDLIST_Suspicious.yar
+kansal06/repodoctor:tools/safety.yar
 kart1keya/hachi:yara_sigs/file/compiler.yar
 kavat/anubi-signatures:yara/packer_compiler_signatures.yar
 kdivyansh/yara_scanner:rules/PCToaster.yara
@@ -123,9 +156,16 @@ kid0604/yara-rules:executable_windows/bc274aec1f2dd20346fc5759e9994d28d4a23b20.y
 kirandawadi/volatility3-mcp:rules/packers/packer_compiler_signatures.yar
 kosmokato/smat:rules/packers/packer_compiler_signatures.yar
 kwrum1/ly-flow-platform:rules/yara/apt_winnti_br.yar
+lakensak/aira:signatures/api_hashing.yar
 leesihyeon1/dynamic_analyzer:rules/yaraify/AtlasB_Batch_Crypter.yar
+liamcarper/ot-detection-engineering:rules/yara/ot_macro_document_with_pe.yar
+liamcarper/ot-detection-engineering:rules/yara/ot_s7_firmware_with_pe.yar
+liamcarper/ot-detection-engineering:rules/yara/ot_siemens_project_file_with_pe.yar
 liuxinyu228/fireman:YARA/rules/yara_rules/packers/packer_compiler_signatures.yar
 livingtheaidream/yara_emerging:rules-master/Packers/packer_compiler_signatures.yar
+loupe-tools/loupe:src/rules/macho-threats.yar
+loupe-tools/loupe:src/rules/script-threats.yar
+loupe-tools/loupe:src/rules/suspicious-patterns.yar
 lprat/static_file_analysis:yara_rules1/winpe.yar
 luroi24/yaralab:remote/rules/separated_rules/MEMORY.yar
 luroi24/yaralab:remote/rules/separated_rules/UTA0178.yar
@@ -143,6 +183,8 @@ mgreen27/100daysofyara:2025/SUS_PE_WeirdDebugInfoType.yar
 mgreen27/detectraptor:yara/full_windows_process.yar
 miaww12/quickscope:Systems/Multiple/Packer_Rules/packer_compiler_signatures.yara
 michelcrypt4d4mus/pdfalyzer:pdfalyzer/yara_rules/PDF.yara
+mikesxrs/open-source-yara-rules:Didier Stevens/contains_pe_file.yara
+mikesxrs/open-source-yara-rules:InQuest/Embedded_PE_File.yar
 mikesxrs/open-source-yara-rules:eset/ESET_index.yara
 mikesxrs/open-source-yara-rules:eset/turla-outlook.yar
 mikesxrs/open-source-yara-rules:juanandresgs/sta_Voltron_0xFancyFilter.yara
@@ -169,14 +211,28 @@ pandare9x/yara-rules:Techniques/check_installed_software.yar
 plyara/plyara:tests/data/common/test_rules_from_yara_project.yar
 poonia80ravi/yara_rules:detection/compiler.yar
 poonia80ravi/yara_rules:windows/win.dilljuice_w0.yar
+poonia80ravi/yara_rules:windows/win.dilljuice_w1.yar
+praneet390/trinetra:rules/static.yar
+prodhosh/forkguard:src/skills/data/yara/malware.yar
 pwcuk-cto/thesas2021-red-kelpie:yara/ms13_098.yar
 qqbgxi/malwaredetectiontool:rules/yara/100
+qqbgxi/malwaredetectiontool:rules/yara/100 Days of YARA/2023-main/glesnewich/Logger_Macho_EntryPoint.yar
 qqbgxi/malwaredetectiontool:rules/yara/100 Days of YARA/2023-main/wxs/xor.yara
+qqbgxi/malwaredetectiontool:rules/yara/100 Days of YARA/2024-main/keaton/generic_pdf.yara
+qqbgxi/malwaredetectiontool:rules/yara/100 Days of YARA/2024-main/qutluch/Day_024.yar
+qqbgxi/malwaredetectiontool:rules/yara/100 Days of YARA/2024-main/stvemillertime/rule_to_create_rules.yar
+qqbgxi/malwaredetectiontool:rules/yara/100 Days of YARA/2025-main/glesnewich/APT_NK_CitrineSleet_Macho_Features_yara_x.yar
+qqbgxi/malwaredetectiontool:rules/yara/100 Days of YARA/2025-main/glesnewich/MAL_AMOS_yara_x.yar
+qqbgxi/malwaredetectiontool:rules/yara/APT_NK_CitrineSleet_Macho_Features_yara_x.yar
 qqbgxi/malwaredetectiontool:rules/yara/Day7_Richash.yar
 qqbgxi/malwaredetectiontool:rules/yara/Day_024.yar
+qqbgxi/malwaredetectiontool:rules/yara/Logger_Macho_EntryPoint.yar
+qqbgxi/malwaredetectiontool:rules/yara/MAL_AMOS_yara_x.yar
 qqbgxi/malwaredetectiontool:rules/yara/MAL_AcidBox.yar
 qqbgxi/malwaredetectiontool:rules/yara/SUSP_Export_Offset.yar
 qqbgxi/malwaredetectiontool:rules/yara/elf_golf.yar
+qqbgxi/malwaredetectiontool:rules/yara/generic_pdf.yara
+qqbgxi/malwaredetectiontool:rules/yara/rule_to_create_rules.yar
 qqbgxi/malwaredetectiontool:rules/yara/xor.yara
 r0ny123/yara-lapidary:rules/gles_100days_of_yara.yar
 r0ny123/yara-lapidary:rules/hydradragonantivirus_hidden_slow_rules.yar
@@ -191,11 +247,14 @@ r4z1xx/yara-collection:SEKOIA-IO/launcher_win_bluehaze.yar
 r4z1xx/yara-collection:SEKOIA-IO/loader_win_dodgebox.yar
 r4z1xx/yara-collection:SEKOIA-IO/loader_win_ninerat.yar
 randomrhythm/yara_rules_project_sorted_ruleset:packers/pe/packer_compiler_signatures_pe.yar
+rat5ak/majlis-2026-rat-teardown:report/majlis-hunt.yar
 rem0obb/axalote-engine:config/yara/rules/packers/packer_compiler_signatures.yar
+remnux/distro:ppasrc/oledump/oledump-0.0.76-focal/oledump-files/contains_pe_file.yara
 repulsivityy/virustotal:VT_Hunting/mal_gootloader.yar
 reversinglabs/reversinglabs-siem-rules:Ransomware/QuantumLocker/YARA/AntiDebugging.StringCopyAccessViolation.1.yara
 reversinglabs/reversinglabs-siem-rules:Ransomware/QuantumLocker/YARA/AntiDebugging.StringCopyAccessViolation.2.yara
 reversinglabs/reversinglabs-siem-rules:Ransomware/QuantumLocker/YARA/AntiDebugging.StringCopyAccessViolation.3.yara
+rishi110996/old_llm_run:llm_V1/yara_exports/shellcode-sig.yara
 ross-ward/shield-engine:rules/yara-rules/packer_compiler_signatures.yar
 rustedbytes/pyregistry:supplied/signature-base/yara/apt_winnti_br.yar
 rustedbytes/pyregistry:supplied/signature-base/yara/gen_imphash_detection.yar
@@ -235,6 +294,9 @@ sekoia-io/community:yara_rules/wiper_win_isaacwiper.yar
 sekoia-io/community:yara_rules/wiper_win_ruransom.yar
 sentinelabs/yara:bla.yar
 servais1983/forensichunter:rules/packers/packer_compiler_signatures.yar
+shaddy43/malwareanalysisseries:HYFLOCK/Extracted_TTPs/HYFLOCK_Encrypter/Detection/hyflock.yar
+shanholo/malware-yara-rules:rules/NemesIIS_Autohunt_2026.yar
+shanholo/malware-yara-rules:rules/NemesIIS_Reported_Payload_2026.yar
 shaswata09/falcon:data/generation/gt_rules/yara/packer_compiler_signatures.yar
 shobhitmishra-bot/android-yara-rules:10/launcher_win_bluehaze.yar
 shobhitmishra-bot/android-yara-rules:10/launcher_win_mistcloak.yar
@@ -251,6 +313,7 @@ stugmi/rivals_usermode_anticheat:lua/anticheat_rules.yara
 stugmi/rivals_usermode_anticheat:lua/china/rules.yara
 stugmi/rivals_usermode_anticheat:lua/oversea/rules.yara
 sublime-security/sublime-rules:yara/generic_zip.yar
+sublime-security/sublime-rules:yara/zip_cve_2026_0866.yar
 sudesh0sudesh/githubioc_collector:repositories/volexity_threat-intel/original_files/2024/2024-01-10
 sudesh0sudesh/githubioc_collector:repositories/volexity_threat-intel/original_files/2024/2024-02-13
 sudo-amirops/yara-sigma-rules-collection:yara/apt/apt_malware_noknok_base64_encoded_bash.yar
@@ -259,15 +322,21 @@ sudo-amirops/yara-sigma-rules-collection:yara/webshells/apt_webshell_aspx_glasst
 sudo-amirops/yara-sigma-rules-collection:yara/webshells/webshell_php_str_replace_create_func.yar
 suvrath421/bitcamp2025:backend/rules.yar
 svdwi/bluebox:App/yarascripts/YaraScan/rules/packers/packer_compiler_signatures.yar
+tahuya-river-software/tahuyalabs-rules:yara/hagaseca/hagaseca_thost9.yar
 taogoldi/yara:loaders/animateclipper/animateclipper.yar
 tesnim5hamdouni/my-first-malware-analysis:get_rich_sign.yara
 tesnim5hamdouni/my-first-malware-analysis:sim_rich_header.yara
+theatha/yara_for_config_extraction:DanabotV1/Danabotv1.yar
+theatha/yara_for_config_extraction:DanabotV1/Danabotv1_module.yar
+theatha/yara_for_config_extraction:DanabotV2/Danabotv2.yar
+theatha/yara_for_config_extraction:DanabotV2/Danabotv2_module.yar
 theitronin/file-scanner-for-windows:yara_rules/packers/packer_compiler_signatures.yar
 thevantadev/congnidroid:Systems/Multiple/YaraRules_Multiple/pump_and_dump.yara
 thinking-builder/aegismind:yara_rules/apt_winnti_br.yar
 thinking-builder/aegismind:yara_rules/gen_imphash_detection.yar
 thinking-builder/aegismind:yara_rules/packer_compiler_signatures.yar
 trendmicro/research:deimosc2/yara/deimosc2_win.yar
+tylerlucas002/kiem-tra-tep-windows:scanners/upload_rules.yar
 ulisesrc/yara-rule:Packers/packer_compiler_signatures.yar
 ununp3ntium115/custom-yara-rules:sources/detectraptor/full_windows_process.yar
 ununp3ntium115/custom-yara-rules:sources/yaraify-abusech/AtlasB_Batch_Crypter.yar
@@ -281,13 +350,19 @@ volexity/threat-intel:2022/2022-06-15 DriftingCloud - Zero-Day Sophos Firewall E
 volexity/threat-intel:2024/2024-01-10
 volexity/threat-intel:2024/2024-01-10 Ivanti Connect Secure/indicators/yara.yar
 volexity/threat-intel:2024/2024-02-13
+volexity/threat-intel:2024/2024-02-13 CharmingCypress/rules.yar
+vulnerabivoro/filtered-yara-rules:Embedded_PE_File.yar
+vulnerabivoro/filtered-yara-rules:contains_pe_file.yara
 vulnerabivoro/filtered-yara-rules:packer_compiler_signatures.yar
 vuquangtien/prj2:data/rules.yar
 w33ts/yara-rules:rules/goxlr.yar
 werwolv/imhex-patterns:yara/official_rules/packers/packer_compiler_signatures.yar
+x2ydevs/x2y_av_ultimate:signatures/yara/gen_fake_amsi_dll.yar
 x64dbg/yarasigs:packer_compiler_signatures.yara
 x746b/winforensics-mcp:winforensics_mcp/rules/apt_winnti_br.yar
 x746b/winforensics-mcp:winforensics_mcp/rules/gen_imphash_detection.yar
 xianzheng-id/ransompyshield-model:Rule/AntiDebug.yar
 xxxxxxxxxxxj/apt-tracerag:Vector-KG/yara_rules/malcat/frameworks.yar
 yara-rules/rules:packers/packer_compiler_signatures.yar
+yuval1024/registry-malware-scanner-poc:src/registry_malware_scanner/rules/yara/php_webshell.yar
+zourick/yrepo:Suspicious/Embedded_PE.yar
